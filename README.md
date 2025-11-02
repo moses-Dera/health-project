@@ -1,73 +1,74 @@
-# Welcome to your Lovable project
+# AI-Powered Health Prediction System
 
-## Project info
+## Project Overview
 
-**URL**: https://lovable.dev/projects/69a97acb-bff9-420c-9a26-b15664549ca8
+This project is an AI-powered health prediction system designed to assist users in managing their health. It leverages modern web technologies to provide a responsive and interactive user experience.
 
-## How can I edit this code?
+## How to Get Started
 
-There are several ways of editing your application.
+To set up and run this project locally, follow these steps:
 
-**Use Lovable**
+### Prerequisites
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/69a97acb-bff9-420c-9a26-b15664549ca8) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Ensure you have Node.js and npm installed. We recommend using nvm for managing Node.js versions:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install nvm (if you don't have it)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+# Or for Windows
+# https://github.com/coreybutler/nvm-windows
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+# Install Node.js (if you don't have it)
+nvm install node
+nvm use node
 ```
 
-**Edit a file directly in GitHub**
+### Installation
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1.  **Clone the repository:**
+    ```sh
+    git clone <YOUR_GIT_URL>
+    ```
+2.  **Navigate to the project directory:**
+    ```sh
+    cd health-project
+    ```
+3.  **Install dependencies:**
+    ```sh
+    npm install
+    ```
+4.  **Start the development server:**
+    ```sh
+    npm run dev
+    ```
 
-**Use GitHub Codespaces**
+The application will be accessible in your web browser, typically at `http://localhost:5173`.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
+## Technologies Used
 
 This project is built with:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+*   Vite
+*   TypeScript
+*   React
+*   shadcn-ui
+*   Tailwind CSS
+*   Lucide React (for icons)
+*   React Router DOM (for navigation)
 
-## How can I deploy this project?
+## Project Structure
 
-Simply open [Lovable](https://lovable.dev/projects/69a97acb-bff9-420c-9a26-b15664549ca8) and click on Share -> Publish.
+The project follows a standard React application structure:
 
-## Can I connect a custom domain to my Lovable project?
+*   `src/components`: Reusable UI components.
+*   `src/hooks`: Custom React hooks.
+*   `src/lib`: Utility functions and API configurations.
+*   `src/pages`: Main application pages (e.g., Login, Register, Dashboard).
 
-Yes, you can!
+## Contributing
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Contributions are welcome! Please feel free to fork the repository, make your changes, and submit a pull request.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## License
+
+[Specify your project's license here, e.g., MIT License]
