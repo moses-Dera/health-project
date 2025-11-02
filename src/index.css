@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    /* Primary: Teal/Turquoise */
+    --primary: 174 62% 47%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary */
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    /* Accent */
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 174 62% 47%;
+
+    --radius: 0.75rem;
+
+    /* Custom health gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(174, 62%, 47%) 0%, hsl(174, 62%, 37%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(240 5.9% 10% / 0.06);
+    --shadow-card: 0 4px 16px -4px hsl(240 5.9% 10% / 0.08);
+    
+    /* Transitions */
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 50% 8%;
+    --foreground: 180 30% 95%;
+
+    --card: 210 40% 12%;
+    --card-foreground: 180 30% 95%;
+
+    --popover: 210 40% 12%;
+    --popover-foreground: 180 30% 95%;
+
+    --primary: 158 64% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 199 89% 61%;
+    --secondary-foreground: 0 0% 100%;
+
+    --accent: 343 90% 69%;
+    --accent-foreground: 0 0% 100%;
+
+    --muted: 210 30% 20%;
+    --muted-foreground: 180 20% 65%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 30% 20%;
+    --input: 210 30% 20%;
+    --ring: 158 64% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .btn-health {
+    @apply bg-primary text-primary-foreground hover:opacity-90 transition-all duration-300 shadow-md hover:shadow-lg;
+  }
+}
