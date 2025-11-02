@@ -30,16 +30,44 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-muted/30 to-background p-4">
-      <div className="w-full max-w-md animate-scale-in">
-        <div className="mb-8 text-center">
+    <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+      {/* Left section with blurred image and logo */}
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://media.istockphoto.com/id/1486145188/photo/senior-friends-walking-in-public-park.webp?a=1&b=1&s=612x612&w=0&k=20&c=GKOqVIqUn0YvnoOftQWxiqc-adTuFLJDdvwVga7pSlI=')",
+            filter: "blur(2px)",
+            transform: "scale(1.05)",
+          }}
+        />
+        <div className="relative z-20 flex items-center text-lg font-medium">
           <Link to="/" className="inline-flex items-center gap-2 text-2xl font-bold gradient-health bg-clip-text text-transparent">
             <Activity className="h-8 w-8 text-primary" />
             HealthAI
           </Link>
         </div>
+        <div className="relative z-20 mt-auto">
+          <blockquote className="space-y-2">
+            <p className="text-lg">
+              &ldquo;The greatest wealth is health.&rdquo;
+            </p>
+            <footer className="text-sm">Virgil</footer>
+          </blockquote>
+        </div>
+      </div>
 
-        <Card className="shadow-xl border-0 rounded-2xl">
+      {/* Right section with login form */}
+      <div className="flex items-center justify-center p-4 lg:p-8">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px] animate-scale-in">
+          <div className="flex flex-col space-y-2 text-center lg:hidden"> {/* Show logo on small screens */}
+            <Link to="/" className="inline-flex items-center justify-center gap-2 text-2xl font-bold gradient-health bg-clip-text text-transparent">
+              <Activity className="h-8 w-8 text-primary" />
+              HealthAI
+            </Link>
+          </div>
+          <Card className="shadow-xl border-0 rounded-2xl">
           <CardHeader className="space-y-1 pb-6">
             <CardTitle className="text-2xl font-bold text-center">Welcome back</CardTitle>
             <CardDescription className="text-center">
@@ -90,6 +118,7 @@ const Login = () => {
           </CardContent>
         </Card>
       </div>
+    </div>
     </div>
   );
 };

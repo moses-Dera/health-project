@@ -51,16 +51,44 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-muted/30 to-background p-4">
-      <div className="w-full max-w-md animate-scale-in">
-        <div className="mb-8 text-center">
+    <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+      {/* Left section with blurred image and logo */}
+      <div className="relative hidden h-full flex-col bg-muted p-10 text-white dark:border-r lg:flex">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1445384763658-0400939829cd?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGhlYWx0aHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=600')",
+            filter: "blur(8px)",
+            transform: "scale(1.05)",
+          }}
+        />
+        <div className="relative z-20 flex items-center text-lg font-medium">
           <Link to="/" className="inline-flex items-center gap-2 text-2xl font-bold gradient-health bg-clip-text text-transparent">
             <Activity className="h-8 w-8 text-primary" />
             HealthAI
           </Link>
         </div>
+        <div className="relative z-20 mt-auto">
+          <blockquote className="space-y-2">
+            <p className="text-lg">
+              &ldquo;The greatest wealth is health.&rdquo;
+            </p>
+            <footer className="text-sm">Virgil</footer>
+          </blockquote>
+        </div>
+      </div>
 
-        <Card className="shadow-xl border-0 rounded-2xl">
+      {/* Right section with register form */}
+      <div className="flex items-center justify-center p-4 lg:p-8">
+        <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px] animate-scale-in">
+          <div className="flex flex-col space-y-2 text-center lg:hidden"> {/* Show logo on small screens */}
+            <Link to="/" className="inline-flex items-center justify-center gap-2 text-2xl font-bold gradient-health bg-clip-text text-transparent">
+              <Activity className="h-8 w-8 text-primary" />
+              HealthAI
+            </Link>
+          </div>
+          <Card className="shadow-xl border-0 rounded-2xl">
           <CardHeader className="space-y-1 pb-6">
             <CardTitle className="text-2xl font-bold text-center">Create your account</CardTitle>
             <CardDescription className="text-center">
@@ -135,6 +163,7 @@ const Register = () => {
           </CardContent>
         </Card>
       </div>
+    </div>
     </div>
   );
 };

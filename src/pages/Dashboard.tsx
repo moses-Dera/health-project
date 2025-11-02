@@ -3,6 +3,24 @@ import { Button } from "@/components/ui/button";
 import { Activity, Heart, Droplet, Scale, TrendingUp, Apple, Dumbbell, Brain, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
+
+const chartData = [
+  { date: 'Jan', healthScore: 75 },
+  { date: 'Feb', healthScore: 78 },
+  { date: 'Mar', healthScore: 77 },
+  { date: 'Apr', healthScore: 80 },
+  { date: 'May', healthScore: 82 },
+  { date: 'Jun', healthScore: 85 },
+];
+
+const chartConfig = {
+  healthScore: {
+    label: "Health Score",
+    color: "hsl(231, 50%, 51%)",
+  },
+};
 
 const Dashboard = () => {
   const healthMetrics = [
@@ -13,10 +31,10 @@ const Dashboard = () => {
   ];
 
   const quickActions = [
-    { title: "AI Health Assessment", description: "Get your risk prediction", icon: Brain, href: "/assessment" },
-    { title: "Nutrition Plan", description: "View today's meals", icon: Apple, href: "/nutrition" },
-    { title: "Fitness Plan", description: "Start your workout", icon: Dumbbell, href: "/fitness" },
-    { title: "Track Progress", description: "See your improvements", icon: TrendingUp, href: "/progress" },
+    { title: "New Health Assessment", description: "Get an updated risk analysis", icon: Brain, href: "/new-assessment" },
+    { title: "Daily Nutrition Plan", description: "Explore today's meal recommendations", icon: Apple, href: "/nutrition" },
+    { title: "Your Fitness Regimen", description: "Review and log your workouts", icon: Dumbbell, href: "/fitness" },
+    { title: "Progress Overview", description: "Visualize your health journey", icon: TrendingUp, href: "/progress" },
   ];
 
   return (
@@ -26,8 +44,8 @@ const Dashboard = () => {
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Welcome Section */}
         <div className="mb-8 animate-fade-in">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">My Health Dashboard</h1>
-          <p className="text-muted-foreground">Track your vitals and stay on top of your wellness journey</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">Welcome to Your Health Dashboard</h1>
+          <p className="text-muted-foreground">Your central hub for monitoring and improving your well-being.</p>
         </div>
 
         {/* Health Metrics Grid */}
@@ -55,10 +73,31 @@ const Dashboard = () => {
           </div>
         </div>
 
+        {/* Health Score Chart */}
+        <div className="mb-8 animate-slide-up">
+          <Card>
+            <CardHeader>
+              <CardTitle>Health Score Trend</CardTitle>
+              <CardDescription>An overview of your health score over the last 6 months.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ChartContainer config={chartConfig} className="h-[200px] w-full">
+                <LineChart data={chartData}>
+                  <CartesianGrid vertical={false} />
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
+                  <YAxis />
+                  <Tooltip content={<ChartTooltipContent />} />
+                  <Line dataKey="healthScore" type="monotone" stroke="var(--color-healthScore)" strokeWidth={2} dot={false} />
+                </LineChart>
+              </ChartContainer>
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Quick Actions */}
         <div className="mb-8 animate-slide-up" style={{ animationDelay: "0.1s" }}>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-semibold">Quick Actions</h2>
+            <h2 className="text-2xl font-semibold">Your Health Toolkit</h2>
           </div>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {quickActions.map((action, index) => (
@@ -74,7 +113,7 @@ const Dashboard = () => {
                         <p className="text-sm text-muted-foreground">{action.description}</p>
                       </div>
                       <div className="flex items-center text-primary text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                        Get started <ArrowRight className="ml-1 h-4 w-4" />
+                        Explore Now <ArrowRight className="ml-1 h-4 w-4" />
                       </div>
                     </div>
                   </CardContent>
@@ -92,12 +131,12 @@ const Dashboard = () => {
                 <div className="p-2 rounded-lg bg-primary/10">
                   <Activity className="h-5 w-5 text-primary" />
                 </div>
-                Today's Health Insight
+                Today's Proactive Health Tip
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-foreground/90">
-                Your blood pressure has improved by 3% this week! Keep up the great work with your exercise routine and stay hydrated throughout the day.
+                Your blood pressure has shown a positive trend this week. To maintain this progress, consider incorporating a 10-minute walk after your meals to aid digestion and stabilize blood sugar levels.
               </p>
             </CardContent>
           </Card>

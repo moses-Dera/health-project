@@ -13,6 +13,9 @@ import Nutrition from "./pages/Nutrition";
 import Fitness from "./pages/Fitness";
 import Progress from "./pages/Progress";
 import NotFound from "./pages/NotFound";
+import Profile from "./pages/Profile";
+import Settings from "./pages/Settings";
+import NewAssessment from "./pages/NewAssessment";
 
 const queryClient = new QueryClient();
 
@@ -29,9 +32,12 @@ const App = () => (
           <Route path="/profile-setup" element={<ProfileSetup />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/assessment" element={<Assessment />} />
+          <Route path="/new-assessment" element={<NewAssessment />} />
           <Route path="/nutrition" element={<Nutrition />} />
           <Route path="/fitness" element={<Fitness />} />
           <Route path="/progress" element={<Progress />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/settings" element={<Settings />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

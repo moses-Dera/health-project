@@ -1,22 +1,22 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Apple, Coffee, Soup, UtensilsCrossed } from "lucide-react";
+import { Apple, Coffee, Soup, UtensilsCrossed, PlusCircle } from "lucide-react";
 import Header from "@/components/Header";
 
 const Nutrition = () => {
   const dailyTarget = {
-    calories: 2000,
-    protein: 150,
-    carbs: 200,
-    fat: 65,
+    calories: 2200,
+    protein: 160,
+    carbs: 250,
+    fat: 70,
   };
 
   const consumed = {
-    calories: 1450,
-    protein: 98,
-    carbs: 145,
-    fat: 42,
+    calories: 1650,
+    protein: 110,
+    carbs: 180,
+    fat: 50,
   };
 
   const meals = [
@@ -24,37 +24,34 @@ const Nutrition = () => {
       time: "Breakfast",
       icon: Coffee,
       foods: [
-        { name: "Oatmeal with berries", calories: 320, protein: 12, carbs: 54, fat: 8 },
-        { name: "Greek yogurt", calories: 150, protein: 15, carbs: 12, fat: 5 },
-        { name: "Green tea", calories: 0, protein: 0, carbs: 0, fat: 0 },
+        { name: "Scrambled Eggs with Spinach", calories: 320, protein: 25, carbs: 5, fat: 22 },
+        { name: "Whole-Wheat Toast with Avocado", calories: 200, protein: 8, carbs: 25, fat: 10 },
+        { name: "Black Coffee", calories: 5, protein: 0, carbs: 1, fat: 0 },
       ],
     },
     {
       time: "Lunch",
       icon: Soup,
       foods: [
-        { name: "Grilled chicken salad", calories: 380, protein: 42, carbs: 18, fat: 16 },
-        { name: "Whole grain bread", calories: 120, protein: 5, carbs: 22, fat: 2 },
-        { name: "Mixed vegetables", calories: 80, protein: 3, carbs: 15, fat: 1 },
+        { name: "Quinoa Salad with Chickpeas and Veggies", calories: 450, protein: 20, carbs: 60, fat: 15 },
+        { name: "Grilled Chicken Strips", calories: 180, protein: 35, carbs: 0, fat: 4 },
       ],
     },
     {
       time: "Snack",
       icon: Apple,
       foods: [
-        { name: "Apple with almond butter", calories: 180, protein: 6, carbs: 20, fat: 8 },
-        { name: "Herbal tea", calories: 0, protein: 0, carbs: 0, fat: 0 },
+        { name: "Greek Yogurt with a Handful of Almonds", calories: 250, protein: 22, carbs: 15, fat: 12 },
       ],
     },
     {
       time: "Dinner",
       icon: UtensilsCrossed,
       foods: [
-        { name: "Baked salmon", calories: 280, protein: 35, carbs: 0, fat: 15 },
-        { name: "Quinoa", calories: 120, protein: 4, carbs: 21, fat: 2 },
-        { name: "Steamed broccoli", calories: 55, protein: 4, carbs: 11, fat: 1 },
+        { name: "Baked Cod with Lemon and Herbs", calories: 280, protein: 40, carbs: 2, fat: 12 },
+        { name: "Roasted Sweet Potatoes", calories: 150, protein: 3, carbs: 35, fat: 0 },
+        { name: "Steamed Green Beans", calories: 60, protein: 3, carbs: 12, fat: 0 },
       ],
-      planned: true,
     },
   ];
 
@@ -82,23 +79,23 @@ const Nutrition = () => {
 
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8 animate-fade-in">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Daily Nutrition Plan</h1>
-          <p className="text-muted-foreground">Personalized meal suggestions for today</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Personalized Nutrition Strategy</h1>
+          <p className="text-muted-foreground">Fuel your body with precision-guided meal plans for optimal performance.</p>
         </div>
 
         {/* Daily Summary */}
         <div className="mb-8 animate-scale-in">
           <Card className="border shadow-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">Today's Goals</CardTitle>
-              <CardDescription>Track your daily intake and macros</CardDescription>
+              <CardTitle className="text-2xl">Today's Nutritional Dashboard</CardTitle>
+              <CardDescription>Monitor your daily intake against your personalized targets.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid gap-4 md:grid-cols-4">
                 <div className="text-center p-4 rounded-xl bg-muted">
                   <div className="text-3xl font-bold">{consumed.calories}</div>
                   <p className="text-sm text-muted-foreground mt-1">/ {dailyTarget.calories} kcal</p>
-                  <p className="text-xs font-medium mt-1">Calorie Goal</p>
+                  <p className="text-xs font-medium mt-1">Calorie Intake</p>
                 </div>
                 <div className="text-center p-4 rounded-xl bg-muted">
                   <div className="text-3xl font-bold">{consumed.protein}</div>
@@ -108,19 +105,19 @@ const Nutrition = () => {
                 <div className="text-center p-4 rounded-xl bg-muted">
                   <div className="text-3xl font-bold">{consumed.carbs}</div>
                   <p className="text-sm text-muted-foreground mt-1">/ {dailyTarget.carbs} g</p>
-                  <p className="text-xs font-medium mt-1">Carbs</p>
+                  <p className="text-xs font-medium mt-1">Carbohydrates</p>
                 </div>
                 <div className="text-center p-4 rounded-xl bg-muted">
                   <div className="text-3xl font-bold">{consumed.fat}</div>
                   <p className="text-sm text-muted-foreground mt-1">/ {dailyTarget.fat} g</p>
-                  <p className="text-xs font-medium mt-1">Fats</p>
+                  <p className="text-xs font-medium mt-1">Healthy Fats</p>
                 </div>
               </div>
               
               <div className="space-y-4">
                 <MacroBar label="Protein" current={consumed.protein} target={dailyTarget.protein} color="bg-orange-500" />
-                <MacroBar label="Carbs" current={consumed.carbs} target={dailyTarget.carbs} color="bg-yellow-500" />
-                <MacroBar label="Fat" current={consumed.fat} target={dailyTarget.fat} color="bg-green-500" />
+                <MacroBar label="Carbohydrates" current={consumed.carbs} target={dailyTarget.carbs} color="bg-yellow-500" />
+                <MacroBar label="Fats" current={consumed.fat} target={dailyTarget.fat} color="bg-green-500" />
               </div>
             </CardContent>
           </Card>
@@ -128,7 +125,7 @@ const Nutrition = () => {
 
         {/* Meal Plan */}
         <div className="space-y-4 animate-slide-up">
-          <h2 className="text-2xl font-semibold">Meal Suggestions</h2>
+          <h2 className="text-2xl font-semibold">Today's Meal Plan</h2>
           {meals.map((meal, index) => (
             <Card key={index} className="border shadow-sm hover:shadow-md transition-shadow">
               <CardHeader>
@@ -138,9 +135,9 @@ const Nutrition = () => {
                       <meal.icon className="h-6 w-6 text-primary" />
                     </div>
                     <div>
-                      <CardTitle className="text-lg">{meal.time}: {meal.foods.length > 0 && meal.foods[0].name.split(' ').slice(0, 2).join(' ')}</CardTitle>
+                      <CardTitle className="text-lg">{meal.time}</CardTitle>
                       <p className="text-sm text-muted-foreground">
-                        {meal.foods[0]?.name || meal.time}
+                        {meal.foods.length} items
                       </p>
                     </div>
                   </div>
@@ -158,22 +155,22 @@ const Nutrition = () => {
                 <div className="space-y-2">
                   {meal.foods.map((food, foodIndex) => (
                     <div key={foodIndex} className="flex justify-between items-center py-2 border-b last:border-0">
-                      <span className="text-sm">• {food.name}</span>
+                      <span className="text-sm font-medium">• {food.name}</span>
                       <div className="flex gap-3 text-xs text-muted-foreground">
                         <span>{food.calories} kcal</span>
-                        <span className="text-orange-600">{food.protein}g Protein</span>
-                        <span className="text-yellow-600">{food.carbs}g Carbs</span>
+                        <span className="text-orange-600">{food.protein}g P</span>
+                        <span className="text-yellow-600">{food.carbs}g C</span>
+                        <span className="text-green-600">{food.fat}g F</span>
                       </div>
                     </div>
                   ))}
                 </div>
-                {meal.planned && (
-                  <div className="mt-4 flex gap-2">
-                    <Button variant="ghost" size="sm" className="flex-1">
-                      Log
-                    </Button>
-                  </div>
-                )}
+                <div className="mt-4 flex justify-end">
+                  <Button variant="secondary" size="sm">
+                    <PlusCircle className="h-4 w-4 mr-2" />
+                    Log Meal
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}

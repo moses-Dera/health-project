@@ -2,25 +2,28 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Activity, AlertTriangle, CheckCircle2, Heart, TrendingDown, TrendingUp } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const Assessment = () => {
-  const riskScore = 72;
-  const riskLevel = riskScore >= 70 ? "High" : riskScore >= 40 ? "Moderate" : "Low";
-  const riskColor = riskScore >= 70 ? "text-accent" : riskScore >= 40 ? "text-yellow-500" : "text-primary";
-  
-  const riskFactors = [
-    { factor: "Hypertension Risk", score: 72, trend: "up", description: "Your blood pressure readings suggest elevated risk" },
-    { factor: "Diabetes Risk", score: 35, trend: "stable", description: "Glucose levels are within acceptable range" },
-    { factor: "Cardiovascular Health", score: 48, trend: "down", description: "Recent improvements in heart health metrics" },
-  ];
+  const location = useLocation();
+  const assessmentResult = location.state?.assessmentResult;
 
-  const recommendations = [
-    "Reduce sodium intake to less than 2,300mg per day",
-    "Incorporate 30 minutes of moderate exercise 5 days a week",
-    "Monitor blood pressure daily at the same time",
-    "Schedule a follow-up with your healthcare provider",
-  ];
+  if (!assessmentResult) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <h1 className="text-3xl font-bold">No Assessment Found</h1>
+          <p className="text-muted-foreground">Please take a new assessment to see your health report.</p>
+          <Button asChild>
+            <Link to="/new-assessment">Take Assessment</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const { riskScore, riskLevel, riskFactors, recommendations } = assessmentResult;
+  const riskColor = riskScore >= 70 ? "text-accent" : riskScore >= 40 ? "text-yellow-500" : "text-primary";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-background">
@@ -41,8 +44,8 @@ const Assessment = () => {
 
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8 animate-fade-in">
-          <h1 className="text-4xl font-bold mb-2">AI Health Risk Assessment</h1>
-          <p className="text-muted-foreground text-lg">Based on your latest health data and medical history</p>
+          <h1 className="text-4xl font-bold mb-2">Your AI Health Report</h1>
+          <p className="text-muted-foreground text-lg">A comprehensive analysis of your health profile.</p>
         </div>
 
         {/* Overall Risk Score */}
@@ -51,7 +54,7 @@ const Assessment = () => {
             <div className="gradient-calm h-2" />
             <CardHeader className="pb-4">
               <CardTitle className="text-2xl">Overall Health Risk Score</CardTitle>
-              <CardDescription>AI-powered analysis of your health metrics</CardDescription>
+              <CardDescription>This score represents your estimated health risk based on the provided data.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="flex items-center justify-between">
@@ -82,7 +85,7 @@ const Assessment = () => {
 
         {/* Risk Factors */}
         <div className="mb-8 animate-slide-up">
-          <h2 className="text-2xl font-semibold mb-4">Detailed Risk Factors</h2>
+          <h2 className="text-2xl font-semibold mb-4">Key Risk Factors</h2>
           <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-3">
             {riskFactors.map((item, index) => (
               <Card key={index} className="rounded-2xl border-0 shadow-sm hover:shadow-lg transition-all card-hover">
@@ -113,7 +116,7 @@ const Assessment = () => {
           <Card className="rounded-2xl border-0 shadow-xl">
             <CardHeader>
               <CardTitle className="text-2xl">Personalized Recommendations</CardTitle>
-              <CardDescription>Actions you can take to improve your health score</CardDescription>
+              <CardDescription>Actionable steps to improve your health score and reduce risks.</CardDescription>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
@@ -134,6 +137,12 @@ const Assessment = () => {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="text-center mt-8">
+          <Button asChild>
+            <Link to="/new-assessment">Take New Assessment</Link>
+          </Button>
         </div>
       </div>
     </div>

@@ -7,43 +7,43 @@ import Header from "@/components/Header";
 const Fitness = () => {
   const todaysWorkout = [
     {
-      name: "Warm-up Cardio",
-      duration: 10,
-      calories: 50,
-      intensity: "Low",
-      exercises: ["Light jogging", "Dynamic stretches", "Arm circles"],
-    },
-    {
-      name: "Strength Training",
-      duration: 30,
-      calories: 180,
-      intensity: "High",
-      exercises: ["Push-ups: 3 sets x 12 reps", "Squats: 3 sets x 15 reps", "Plank: 3 sets x 45s"],
-    },
-    {
-      name: "Core Workout",
+      name: "Morning Cardio Boost",
       duration: 15,
-      calories: 90,
-      intensity: "Medium",
-      exercises: ["Bicycle crunches: 3 sets x 20", "Leg raises: 3 sets x 12", "Russian twists: 3 sets x 20"],
+      calories: 100,
+      intensity: "Low",
+      exercises: ["Jumping Jacks: 3 sets x 30s", "High Knees: 3 sets x 30s", "Butt Kicks: 3 sets x 30s"],
     },
     {
-      name: "Cool Down",
+      name: "Full-Body Strength Circuit",
+      duration: 30,
+      calories: 250,
+      intensity: "Medium",
+      exercises: ["Goblet Squats: 3 sets x 12 reps", "Dumbbell Rows: 3 sets x 10 reps/side", "Push-ups: 3 sets x 10 reps", "Glute Bridges: 3 sets x 15 reps"],
+    },
+    {
+      name: "Core Finisher",
+      duration: 10,
+      calories: 80,
+      intensity: "High",
+      exercises: ["Plank: 3 sets x 45s hold", "Bicycle Crunches: 3 sets x 20 reps"],
+    },
+    {
+      name: "Evening Wind-Down",
       duration: 10,
       calories: 30,
       intensity: "Low",
-      exercises: ["Static stretching", "Deep breathing", "Light walking"],
+      exercises: ["Cat-Cow Stretch: 10 reps", "Child's Pose: 60s hold", "Deep Breathing Exercises"],
     },
   ];
 
   const weeklyPlan = [
-    { day: "Monday", focus: "Upper Body", completed: true },
-    { day: "Tuesday", focus: "Cardio & Core", completed: true },
-    { day: "Wednesday", focus: "Lower Body", completed: true },
-    { day: "Thursday", focus: "Full Body", completed: false, today: true },
-    { day: "Friday", focus: "Cardio & Flexibility", completed: false },
-    { day: "Saturday", focus: "Active Recovery", completed: false },
-    { day: "Sunday", focus: "Rest Day", completed: false },
+    { day: "Monday", focus: "Strength & Cardio", completed: true },
+    { day: "Tuesday", focus: "Active Recovery", completed: true },
+    { day: "Wednesday", focus: "Full Body Strength", completed: true },
+    { day: "Thursday", focus: "HIIT & Core", completed: false, today: true },
+    { day: "Friday", focus: "Strength & Flexibility", completed: false },
+    { day: "Saturday", focus: "Endurance Cardio", completed: false },
+    { day: "Sunday", focus: "Rest & Recharge", completed: false },
   ];
 
   const totalDuration = todaysWorkout.reduce((sum, workout) => sum + workout.duration, 0);
@@ -55,16 +55,16 @@ const Fitness = () => {
 
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8 animate-fade-in">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Fitness Plan</h1>
-          <p className="text-muted-foreground">Personalized workout routine for your goals</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Dynamic Fitness Plan</h1>
+          <p className="text-muted-foreground">Intelligent workout routines designed to help you reach your peak performance.</p>
         </div>
 
         {/* Workout Summary */}
         <div className="mb-8 animate-scale-in">
           <Card className="border shadow-sm">
             <CardHeader>
-              <CardTitle className="text-2xl">Today's Recommended Workout</CardTitle>
-              <CardDescription>Low-Impact Cardio Session</CardDescription>
+              <CardTitle className="text-2xl">Today's Training Session</CardTitle>
+              <CardDescription>A balanced workout combining strength, cardio, and core exercises.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid gap-4 md:grid-cols-3">
@@ -73,8 +73,8 @@ const Fitness = () => {
                     <Timer className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <div className="text-xl font-bold">30 Mins</div>
-                    <p className="text-xs text-muted-foreground">Duration</p>
+                    <div className="text-xl font-bold">{totalDuration} Mins</div>
+                    <p className="text-xs text-muted-foreground">Total Duration</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-muted">
@@ -82,8 +82,8 @@ const Fitness = () => {
                     <Flame className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <div className="text-xl font-bold">{totalCalories}</div>
-                    <p className="text-xs text-muted-foreground">Calories</p>
+                    <div className="text-xl font-bold">~{totalCalories}</div>
+                    <p className="text-xs text-muted-foreground">Calories Burned</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 p-4 rounded-xl bg-muted">
@@ -91,7 +91,7 @@ const Fitness = () => {
                     <Heart className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <div className="text-xl font-bold">Moderate</div>
+                    <div className="text-xl font-bold">Balanced</div>
                     <p className="text-xs text-muted-foreground">Intensity</p>
                   </div>
                 </div>
@@ -102,14 +102,14 @@ const Fitness = () => {
 
         {/* Today's Exercises */}
         <div className="mb-8 space-y-4 animate-slide-up">
-          <h2 className="text-2xl font-semibold">Today's Exercises</h2>
+          <h2 className="text-2xl font-semibold">Today's Workout Breakdown</h2>
           {todaysWorkout.map((workout, index) => (
             <Card key={index} className="rounded-2xl border-0 shadow-sm hover:shadow-lg transition-all card-hover">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 rounded-xl gradient-warm flex items-center justify-center">
-                      <Dumbbell className="h-6 w-6 text-white" />
+                    <div className={`h-12 w-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center`}>
+                      <Dumbbell className="h-6 w-6" />
                     </div>
                     <div>
                       <CardTitle className="text-xl">{workout.name}</CardTitle>
@@ -127,7 +127,7 @@ const Fitness = () => {
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
                       <Flame className="h-4 w-4" />
-                      <span className="text-sm">{workout.calories} cal</span>
+                      <span className="text-sm">~{workout.calories} cal</span>
                     </div>
                   </div>
                 </div>
@@ -148,25 +148,24 @@ const Fitness = () => {
 
         {/* Weekly Plan */}
         <div className="mb-8 animate-slide-up">
-          <h2 className="text-2xl font-semibold mb-4">Your Weekly Plan</h2>
+          <h2 className="text-2xl font-semibold mb-4">Your Weekly Training Schedule</h2>
           <Card className="border shadow-sm">
             <CardContent className="pt-6">
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
                 {weeklyPlan.map((day, index) => (
                   <div
                     key={index}
-                    className={`p-4 rounded-xl border transition-all ${
-                      day.today 
-                        ? "border-primary bg-primary/5" 
-                        : day.completed 
-                        ? "border-green-500/30 bg-green-500/5" 
-                        : "border-border bg-muted/20"
-                    }`}
+                    className={`p-4 rounded-xl border transition-all ${day.today
+                        ? "border-primary bg-primary/5"
+                        : day.completed
+                          ? "border-green-500/30 bg-green-500/5"
+                          : "border-border bg-muted/20"
+                      }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-semibold text-sm">{day.day}</span>
                       {day.completed && <Badge variant="outline" className="text-green-600 border-green-600">Completed</Badge>}
-                      {day.today && <Badge className="bg-primary">Log Now</Badge>}
+                      {day.today && <Button variant="secondary" size="sm">Log Now</Button>}
                     </div>
                     <p className="text-sm text-muted-foreground">{day.focus}</p>
                     {!day.completed && !day.today && <p className="text-xs text-muted-foreground mt-1">{day.day === 'Saturday' ? 'Monday' : day.day} · 45 mins</p>}
@@ -180,7 +179,7 @@ const Fitness = () => {
         {/* Start Workout Button */}
         <div className="text-center animate-fade-in" style={{ animationDelay: "0.2s" }}>
           <Button size="lg" className="px-8">
-            Quick Log Workout
+            Log Today's Workout
           </Button>
         </div>
       </div>
@@ -189,3 +188,4 @@ const Fitness = () => {
 };
 
 export default Fitness;
+
