@@ -38,7 +38,7 @@ const Login = () => {
           style={{
             backgroundImage:
               "url('https://media.istockphoto.com/id/1486145188/photo/senior-friends-walking-in-public-park.webp?a=1&b=1&s=612x612&w=0&k=20&c=GKOqVIqUn0YvnoOftQWxiqc-adTuFLJDdvwVga7pSlI=')",
-            filter: "blur(2px)",
+            filter: "blur(px)",
             transform: "scale(1.05)",
           }}
         />
